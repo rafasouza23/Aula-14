@@ -1,0 +1,382 @@
+
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnETEC - Sua Loja de Eletrônicos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-fundo: #04091e;
+            --cor-card: #0e122b;
+            --cor-principal: #1397f0;
+            --cor-secundaria: #ffffff;
+            --cor-texto: #c8c8c8;
+            --cor-texto-destaque: #ffffff;
+            --cor-borda: #1397f0;
+            --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --sombra-texto: 0 0 5px rgba(19, 151, 240, 0.8);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            min-height: 100vh; /* Ajustado para evitar rolagem excessiva */
+        }
+
+        .cabecalho {
+            background-color: var(--cor-fundo);
+            border-bottom: 2px solid var(--cor-principal);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .cabecalho .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cor-principal);
+            text-shadow: 0 0 10px var(--cor-principal);
+        }
+
+        .cabecalho .navegacao-abas a {
+            color: var(--cor-texto);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .cabecalho .navegacao-abas a:hover {
+            color: var(--cor-principal);
+            text-shadow: var(--sombra-texto);
+        }
+
+        .slogan-banner {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .gif-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            filter: brightness(0.4) grayscale(10%);
+        }
+        
+        .gif-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slogan-texto {
+            position: relative;
+            z-index: 2;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            color: var(--cor-texto-destaque);
+            text-shadow: 0 0 15px var(--cor-principal), 0 0 30px rgba(19, 151, 240, 0.5);
+            padding: 0 1rem;
+            letter-spacing: 2px;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-box {
+            background-color: var(--cor-card);
+            border: 2px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--sombra-card);
+            text-align: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .section-box:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+            border-color: var(--cor-secundaria);
+        }
+
+        .section-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cor-principal);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: var(--sombra-texto);
+        }
+
+        .section-box p {
+            font-size: 1.1rem;
+            color: var(--cor-texto);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 350px;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(19, 151, 240, 0.3);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Nova Seção de Destaques */
+        .destaques-container {
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .destaques-container h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cor-principal);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-shadow: var(--sombra-texto);
+        }
+
+        .mini-cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mini-card {
+            background-color: var(--cor-card);
+            border: 2px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            text-align: center;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+            border-color: var(--cor-secundaria);
+        }
+
+        .mini-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cor-secundaria);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .mini-card .mini-image-placeholder img {
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: inset 0 0 5px rgba(19, 151, 240, 0.3);
+        }
+        
+        .rodape {
+            background-color: var(--cor-card);
+            border-top: 2px solid var(--cor-principal);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 2rem; /* Espaço para a nova seção */
+        }
+
+        /* --- Botão Vírus --- */
+        .link-virus {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 280px;
+            padding: 1.2rem;
+            background-color: #008f00;
+            border: 3px solid #00ff00;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00, 0 0 45px #00ff00, inset 0 0 10px #00ff00;
+            z-index: 1001;
+            animation: brilho-pulsante-verde 1.5s infinite alternate, chacoalhar 0.5s infinite;
+            cursor: pointer;
+            transform-origin: bottom right;
+        }
+
+        .link-virus a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px #00ff00;
+            letter-spacing: 1px;
+        }
+
+        @keyframes brilho-pulsante-verde {
+            from {
+                box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00, 0 0 45px #00ff00, inset 0 0 10px #00ff00;
+            }
+            to {
+                box-shadow: 0 0 30px #00ff00, 0 0 60px #00ff00, 0 0 90px #00ff00, inset 0 0 20px #00ff00;
+            }
+        }
+
+        @keyframes chacoalhar {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        @media (min-width: 768px) {
+            .main-container {
+                flex-direction: row;
+                justify-content: center;
+            }
+            .section-box {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cabecalho {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .cabecalho .navegacao-abas a {
+                margin: 0 0.5rem;
+            }
+            .link-virus {
+                width: 95%;
+                left: 2.5%;
+                bottom: 15px;
+            }
+            .slogan-texto {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="logo">TecnETEC</div>
+        <nav class="navegacao-abas">
+            <a href="index.html">Início</a>
+            <a href="xbox.html">Área XBOX</a>
+            <a href="pc.html">Área PC</a>
+        </nav>
+    </header>
+
+    <section class="slogan-banner">
+        <div class="gif-background">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGhnbG93bTZhZ21iZ2F4M3B4d25iN25ocThpZ25ld2F6aDJmNnMzeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kFukN34n9G45zS9g1z/giphy.gif" onerror="this.onerror=null; this.src='https://placehold.co/1200x400/04091e/c8c8c8?text=TecnETEC+Loja+de+Eletrônicos';" alt="GIF animado de tecnologia e eletrônicos">
+        </div>
+        <h3 class="slogan-texto">Tudo que você precisar você encontra na TecnETEC</h3>
+    </section>
+
+    <main class="main-container">
+        <section class="section-box">
+            <h2>Área XBOX</h2>
+            <div class="image-container">
+                <a href="xbox.html">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8bqcn8xTGlSw5XjXm8-LKRnIfIa_uW2TCjA&s" alt="Imagem do Xbox">
+                </a>
+            </div>
+            <p>
+                Domine o universo dos games com a potência e a tecnologia dos consoles **Xbox**. Prepare-se para uma experiência imersiva e inovadora.
+            </p>
+        </section>
+
+        <section class="section-box">
+            <h2>Área PC</h2>
+            <div class="image-container">
+                <a href="pc.html">
+                    <img src="https://play-lh.googleusercontent.com/52_DMY5417awaEgJf3_9mWgEuO2t1JfkGab8kM-LD6l5u6cGm_1-GsoQ_IyWFHdbkA" alt="Imagem de PC">
+                </a>
+            </div>
+            <p>
+                Construa sua máquina ideal com nossos componentes de alta performance. O poder está em suas mãos.
+            </p>
+        </section>
+    </main>
+    
+    <section class="destaques-container">
+        <h3>Ofertas e Acessórios</h3>
+        <div class="mini-cards-grid">
+            <div class="mini-card">
+                <h4>Fones de Ouvido</h4>
+                <div class="mini-image-placeholder">
+                    <img src="https://cdn.awsli.com.br/2500x2500/1113/1113512/produto/110434143/0fd759954d.jpg" alt="Fones de Ouvido">
+                </div>
+            </div>
+            <div class="mini-card">
+                <h4>Mouse Gamer</h4>
+                <div class="mini-image-placeholder">
+                    <img src="https://images.tcdn.com.br/img/img_prod/1309919/mouse_gamer_sem_fio_redragon_nix_wireless_rgb_m914_rgb_preto_1959_1_95fcf30a5897be53772c5679877c9252.jpg" alt="Mouse Gamer">
+                </div>
+            </div>
+            <div class="mini-card">
+                <h4>Teclados Mecânicos</h4>
+                <div class="mini-image-placeholder">
+                    <img src="https://b2bleonorashop.vtexassets.com/arquivos/ids/161219/teclado-gamer-play-on-led-semi-mecanico-letron-74359--1.png?v=638049674640300000" alt="Teclados Mecânicos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="link-virus">
+        <a href="aviso.html">CLIQUE AQUI E GANHE 250.000.000 MILHÕES</a>
+    </div>
+
+    <footer class="rodape">
+        <p>&copy; 2025 TecnETEC. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

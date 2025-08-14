@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnETEC - Área XBOX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-fundo: #04091e;
+            --cor-card: #0e122b;
+            --cor-principal: #1397f0;
+            --cor-secundaria: #ffffff;
+            --cor-texto: #c8c8c8;
+            --cor-texto-destaque: #ffffff;
+            --cor-borda: #1397f0;
+            --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --sombra-texto: 0 0 5px rgba(19, 151, 240, 0.8);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .cabecalho {
+            background-color: var(--cor-fundo);
+            border-bottom: 2px solid var(--cor-principal);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .cabecalho .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cor-principal);
+            text-shadow: 0 0 10px var(--cor-principal);
+        }
+
+        .cabecalho .navegacao-abas a {
+            color: var(--cor-texto);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .cabecalho .navegacao-abas a:hover {
+            color: var(--cor-principal);
+            text-shadow: var(--sombra-texto);
+        }
+        
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-box {
+            background-color: var(--cor-card);
+            border: 2px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--sombra-card);
+            text-align: center;
+        }
+
+        .content-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cor-principal);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: var(--sombra-texto);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background-color: #0e122b;
+            border: 1px solid #1397f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Carrossel de Jogos --- */
+        .carousel-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .carousel-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cor-principal);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: var(--sombra-texto);
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 1rem;
+            background-color: var(--cor-card);
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .game-card {
+            min-width: 250px;
+            background-color: #0d1222;
+            border: 1px solid #1397f0;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+        }
+
+        .game-card img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 1rem;
+            pointer-events: none;
+        }
+
+        .carousel-nav button {
+            pointer-events: all;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-nav button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .rodape {
+            background-color: var(--cor-card);
+            border-top: 2px solid var(--cor-principal);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        /* --- Botão Vírus --- */
+        .link-virus {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 280px;
+            padding: 1.2rem;
+            background-color: #008f00;
+            border: 3px solid #00ff00;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00, 0 0 45px #00ff00, inset 0 0 10px #00ff00;
+            z-index: 1001;
+            animation: brilho-pulsante-verde 1.5s infinite alternate, chacoalhar 0.5s infinite;
+            cursor: pointer;
+            transform-origin: bottom right;
+        }
+
+        .link-virus a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px #00ff00;
+            letter-spacing: 1px;
+        }
+
+        @keyframes brilho-pulsante-verde {
+            from {
+                box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00, 0 0 45px #00ff00, inset 0 0 10px #00ff00;
+            }
+            to {
+                box-shadow: 0 0 30px #00ff00, 0 0 60px #00ff00, 0 0 90px #00ff00, inset 0 0 20px #00ff00;
+            }
+        }
+
+        @keyframes chacoalhar {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        @media (max-width: 600px) {
+            .cabecalho {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .cabecalho .navegacao-abas a {
+                margin: 0 0.5rem;
+            }
+            .link-virus {
+                width: 95%;
+                left: 2.5%;
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="logo">TecnETEC</div>
+        <nav class="navegacao-abas">
+            <a href="index.html">Início</a>
+            <a href="xbox.html">Área XBOX</a>
+            <a href="pc.html">Área PC</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <section class="content-box">
+            <h2>Nossos Produtos Xbox</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/516pVDAQMnL._UF1000,1000_QL80_.jpg" alt="Console Xbox Series X">
+                    <h3>Xbox Series X</h3>
+                    <p>O console mais rápido e poderoso já feito.</p>
+                    <a href="#" style="color:var(--cor-principal); text-decoration:none;">Ver detalhes</a>
+                </div>
+                <div class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPfoRnFfQtkt22AR-31Bc9v5O40a-tUAtsYw&s" alt="Controle Xbox Elite Series 2">
+                    <h3>Controle Elite Series 2</h3>
+                    <p>Feito para atender às necessidades dos jogadores competitivos.</p>
+                    <a href="#" style="color:var(--cor-principal); text-decoration:none;">Ver detalhes</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="carousel-section">
+            <h2>Jogos em Destaque</h2>
+            <div class="carousel-container">
+                <div class="carousel" id="jogos-carousel">
+                    <div class="game-card">
+                        <img src="https://m.media-amazon.com/images/I/719Fv7jQy+L._AC_SL1500_.jpg" alt="Jogo Starfield">
+                        <h4>Starfield</h4>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://m.media-amazon.com/images/I/81I-R5a8SXL._AC_SL1500_.jpg" alt="Jogo Halo Infinite">
+                        <h4>Halo Infinite</h4>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://m.media-amazon.com/images/I/81B-kXmQ+1L._AC_SL1500_.jpg" alt="Jogo Forza Horizon 5">
+                        <h4>Forza Horizon 5</h4>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://m.media-amazon.com/images/I/812+t-5+l6L._AC_SL1500_.jpg" alt="Jogo Gears 5">
+                        <h4>Gears 5</h4>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://m.media-amazon.com/images/I/71Lh5Qvj9rL._AC_SL1500_.jpg" alt="Jogo Sea of Thieves">
+                        <h4>Sea of Thieves</h4>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://m.media-amazon.com/images/I/71Y8w4M4c6L._AC_SL1500_.jpg" alt="Jogo Elden Ring">
+                        <h4>Elden Ring</h4>
+                    </div>
+                </div>
+                <div class="carousel-nav">
+                    <button id="prev-btn">&lt;</button>
+                    <button id="next-btn">&gt;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="link-virus">
+        <a href="aviso.html">CLIQUE AQUI E GANHE 250.000.000 MILHÕES</a>
+    </div>
+
+    <footer class="rodape">
+        <p>&copy; 2025 TecnETEC. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const carousel = document.getElementById('jogos-carousel');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        const scrollAmount = 300; // Define a quantidade de rolagem por clique
+
+        prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

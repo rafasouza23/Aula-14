@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALERTA DE SEGURANÇA MÁXIMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-fundo: #000000;
+            --cor-alerta: #ff0000;
+            --cor-texto: #ffffff;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fundo-piscar 1s infinite alternate; /* Fundo que pisca */
+        }
+
+        .aviso-container {
+            background-color: rgba(255, 0, 0, 0.1);
+            border: 5px dashed var(--cor-alerta);
+            border-radius: 15px;
+            padding: 4rem;
+            box-shadow: 0 0 30px var(--cor-alerta);
+            max-width: 700px;
+            margin: 2rem;
+            animation: zoom-in 1s ease-out;
+        }
+
+        .aviso-texto-principal {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cor-alerta);
+            text-shadow: 0 0 15px var(--cor-alerta);
+            animation: piscar 1s infinite alternate; /* Texto que pisca */
+            margin-bottom: 2rem;
+        }
+
+        .mensagem-secundaria {
+            font-size: 1.5rem;
+            color: var(--cor-texto);
+            margin-top: 1rem;
+            height: 3rem; /* Garante que o container não se mova */
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 1rem 3rem;
+            background-color: var(--cor-alerta);
+            color: var(--cor-texto);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            border: 2px solid var(--cor-texto);
+        }
+
+        .btn-voltar:hover {
+            background-color: #ff3333;
+        }
+
+        @keyframes piscar {
+            from { opacity: 1; }
+            to { opacity: 0.2; }
+        }
+
+        @keyframes fundo-piscar {
+            from { background-color: #000000; }
+            to { background-color: #1a0000; }
+        }
+
+        @keyframes zoom-in {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="aviso-container">
+        <h1 class="aviso-texto-principal">ALERTA DE SEGURANÇA!</h1>
+        <p class="mensagem-secundaria" id="mensagem-dinamica"></p>
+        <p>Esta é uma demonstração de um link perigoso. <br>Nunca clique em links desconhecidos ou que prometem ganhos fáceis.</p>
+        <a href="index.html" class="btn-voltar">Voltar para a Loja Segura</a>
+    </div>
+
+    <script>
+        const mensagens = [
+            "Você foi enganado!",
+            "Não clique em tudo que vê na internet.",
+            "Links falsos são perigosos!",
+            "Proteja seus dados agora!",
+            "Este link era uma armadilha."
+        ];
+        
+        const mensagemElemento = document.getElementById('mensagem-dinamica');
+        let indexMensagem = 0;
+
+        function trocarMensagem() {
+            mensagemElemento.textContent = mensagens[indexMensagem];
+            indexMensagem = (indexMensagem + 1) % mensagens.length;
+        }
+
+        // Inicia a troca de mensagens
+        trocarMensagem();
+        setInterval(trocarMensagem, 2000); // Muda a mensagem a cada 2 segundos
+    </script>
+
+</body>
+</html>
